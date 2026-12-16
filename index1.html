@@ -241,7 +241,7 @@
 
     <div class="description" id="description"></div>
 
-    <a href="#" class="back-btn" id="backBtn">←Go to the main </a>
+    <a href="index.html" class="back-btn" id="backBtn">←Go to the main </a>
   </div>
 
 <script>
@@ -275,14 +275,17 @@
     const backBtn = document.getElementById('backBtn');
 
     // 1) Печатаем «СТРАНИЦА НЕ НАЙДЕНА»
-    typeWriter(subtitle, 'NOT FOUND', 120, (cursorSub) => {
+    const DG_EN = (localStorage.getItem('duckgram-lang') || 'ru') === 'en';
+    document.title = DG_EN ? '404 — Page not found' : '404 — Страница не найдена';
+    backBtn.textContent = DG_EN ? '← Go to the main' : '← На главную';
+    typeWriter(subtitle, DG_EN ? 'NOT FOUND' : 'СТРАНИЦА НЕ НАЙДЕНА', 120, (cursorSub) => {
       // 2) Небольшая пауза — затем печатаем описание
       setTimeout(() => {
         cursorSub.style.display = 'none'; // прячем курсор первой строки
 
         typeWriter(
           description,
-          '// CONNECTION ERROR // MISSING FILE // OR THE PAGE IS NOT INTENDED FOR PUBLIC VIEWING //',
+          DG_EN ? '// CONNECTION ERROR // MISSING FILE // OR THE PAGE IS NOT INTENDED FOR PUBLIC VIEWING //' : '// ОШИБКА СОЕДИНЕНИЯ // ФАЙЛ ОТСУТСТВУЕТ // ИЛИ СТРАНИЦА НЕ ПРЕДНАЗНАЧЕНА ДЛЯ ПУБЛИЧНОГО ПРОСМОТРА //',
           75,
           (cursorDesc) => {
             // 3) Оставляем курсор мигать в конце описания НАВСЕГДА,
@@ -297,5 +300,7 @@
   });
 </script>
 
+    <script src="js/i18n.js"></script>
+<script src="js/notice.js"></script>
 </body>
 </html>

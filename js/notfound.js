@@ -13,6 +13,7 @@
         '404.html',
         'about.html',
         'download.html',
+        'extension.html',
         'faq.html',
         'fix.html',
         'index.html',

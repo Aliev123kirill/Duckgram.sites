@@ -8,14 +8,19 @@
     // Также можно принудительно проверить все img после загрузки страницы.
     document.addEventListener('DOMContentLoaded', function() {
         const imgs = document.querySelectorAll('img');
+        function hideBroken(img) {
+            if (img.complete && img.naturalWidth > 0) return;
+            img.style.display = 'none';
+            const placeholder = img.nextElementSibling;
+            if (placeholder && placeholder.classList.contains('img-placeholder')) {
+                placeholder.style.display = 'flex';
+            }
+        }
         imgs.forEach(img => {
-            // Если картинка не загрузилась (naturalWidth === 0), то показать placeholder
-            if (!img.complete || img.naturalWidth === 0) {
-                img.style.display = 'none';
-                const placeholder = img.nextElementSibling;
-                if (placeholder && placeholder.classList.contains('img-placeholder')) {
-                    placeholder.style.display = 'flex';
-                }
+            if (img.complete) {
+                if (img.naturalWidth === 0) hideBroken(img);
+            } else {
+                img.addEventListener('error', function() { hideBroken(img); });
             }
         });
 
@@ -27,6 +32,9 @@
 
         // Лайтбокс: увеличение изображений по клику
         initLightbox();
+
+        // Видео на странице расширения: кнопка «На весь экран»
+        initExtVideo();
 
         // Плавное появление блоков при прокрутке
         initReveal();
@@ -83,12 +91,54 @@ function initLightbox() {
     close.setAttribute('aria-label', 'Close');
     close.innerHTML = '&times;';
 
+    const controls = document.createElement('div');
+    controls.className = 'lightbox-zoom';
+
+    const zoomOut = document.createElement('button');
+    zoomOut.type = 'button';
+    zoomOut.className = 'lightbox-zoom-btn';
+    zoomOut.setAttribute('aria-label', 'Уменьшить');
+    zoomOut.innerHTML = '&minus;';
+
+    const zoomReset = document.createElement('button');
+    zoomReset.type = 'button';
+    zoomReset.className = 'lightbox-zoom-btn lightbox-zoom-reset';
+    zoomReset.setAttribute('aria-label', 'Сбросить масштаб');
+    zoomReset.innerHTML = '1:1';
+
+    const zoomIn = document.createElement('button');
+    zoomIn.type = 'button';
+    zoomIn.className = 'lightbox-zoom-btn';
+    zoomIn.setAttribute('aria-label', 'Увеличить');
+    zoomIn.innerHTML = '+';
+
+    controls.appendChild(zoomOut);
+    controls.appendChild(zoomReset);
+    controls.appendChild(zoomIn);
+
     box.appendChild(img);
+    box.appendChild(controls);
     box.appendChild(close);
     document.body.appendChild(box);
 
+    let scale = 1;
+    const MIN_SCALE = 0.5;
+    const MAX_SCALE = 5;
+    const STEP = 0.25;
+
+    function applyScale() {
+        img.style.transform = 'scale(' + scale + ')';
+    }
+
+    function setScale(value) {
+        scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, value));
+        applyScale();
+    }
+
     function open(src) {
         img.src = src;
+        scale = 1;
+        applyScale();
         box.classList.add('open');
         document.body.style.overflow = 'hidden';
     }
@@ -96,19 +146,87 @@ function initLightbox() {
     function closeBox() {
         box.classList.remove('open');
         document.body.style.overflow = '';
+        scale = 1;
+        applyScale();
     }
 
     zooms.forEach(z => z.addEventListener('click', function () {
         open(z.src);
     }));
 
+    zoomIn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setScale(scale + STEP);
+    });
+
+    zoomOut.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setScale(scale - STEP);
+    });
+
+    zoomReset.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setScale(1);
+    });
+
+    box.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        setScale(scale + (e.deltaY < 0 ? STEP : -STEP));
+    }, { passive: false });
+
     close.addEventListener('click', closeBox);
     box.addEventListener('click', function (e) {
         if (e.target === box) closeBox();
     });
     document.addEventListener('keydown', function (e) {
+        if (!box.classList.contains('open')) return;
         if (e.key === 'Escape') closeBox();
+        if (e.key === '+' || e.key === '=') setScale(scale + STEP);
+        if (e.key === '-') setScale(scale - STEP);
+        if (e.key === '0') setScale(1);
     });
+}
+
+/* Полноэкранный режим для видео расширения */
+function initExtVideo() {
+    const video = document.getElementById('ext-video');
+    const btn = document.getElementById('ext-video-fs');
+    if (!video || !btn) return;
+
+    if (!btn.dataset.titleSet) {
+        btn.dataset.titleSet = '1';
+    }
+
+    function requestFull(target) {
+        const fn = target.requestFullscreen || target.webkitRequestFullscreen;
+        if (!fn) return Promise.reject();
+        return Promise.resolve(fn.call(target));
+    }
+
+    function syncState() {
+        const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', function () {
+        const current = document.fullscreenElement || document.webkitFullscreenElement;
+        if (current) {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) exit.call(document);
+            return;
+        }
+        const wrap = video.closest('.ext-video-wrap') || video;
+        requestFull(wrap).catch(function () {
+            if (video.webkitEnterFullscreen) {
+                video.webkitEnterFullscreen();
+            } else if (video !== wrap) {
+                requestFull(video).catch(function () {});
+            }
+        });
+    });
+
+    document.addEventListener('fullscreenchange', syncState);
+    document.addEventListener('webkitfullscreenchange', syncState);
 }
 
 /* Аккордеоны (сворачиваемые блоки) */
