@@ -64,7 +64,7 @@
 
                 <div class="faq-item">
                     <h3 class="faq-q" data-i18n="faq.q1">1. Что такое DuckGram?</h3>
-                    <p class="faq-a" data-i18n="faq.a1">DuckGram — десктопный клиент на веб-основе с собственным механизмом локального обхода блокировок (DuckGram Fix).</p>
+                    <p class="faq-a" data-i18n="faq.a1">DuckGram — десктопный клиент на веб-основе с собственной локальной сетевой оптимизацией для стабильного соединения.</p>
                 </div>
 
                 <div class="faq-item">
@@ -83,18 +83,18 @@
                 </div>
 
                 <div class="faq-item">
-                    <h3 class="faq-q" data-i18n="faq.q5">5. Что делает DuckGram Fix?</h3>
-                    <p class="faq-a" data-i18n="faq.a5">Когда стандартный DNS отдаёт недоступный адрес, DuckGram Fix находит рабочий IP из официального пула Telegram и применяет его на устройстве — без прокси и VPN.</p>
+                    <h3 class="faq-q" data-i18n="faq.q5">5. Что делает сетевая оптимизация DuckGram?</h3>
+                    <p class="faq-a" data-i18n="faq.a5">Когда стандартный DNS возвращает недоступный адрес, DuckGram автоматически подбирает рабочий адрес из официального пула Telegram и применяет его на устройстве — без прокси и VPN.</p>
                 </div>
 
                 <div class="faq-item">
-                    <h3 class="faq-q" data-i18n="faq.q6">6. Можно ли включить DuckGram Fix для других программ?</h3>
-                    <p class="faq-a" data-i18n="faq.a6">Нет. DuckGram Fix работает только с доменами Telegram — на другие программы он не влияет.</p>
+                    <h3 class="faq-q" data-i18n="faq.q6">6. Влияет ли оптимизация на другие программы?</h3>
+                    <p class="faq-a" data-i18n="faq.a6">Нет. Оптимизация работает только с доменами Telegram — на другие программы она не влияет.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3 class="faq-q" data-i18n="faq.q7">7. DuckGram заменяет VPN?</h3>
-                    <p class="faq-a" data-i18n="faq.a7">Нет. Это не VPN: Fix только стабилизирует доступ к доменам Telegram внутри клиента.</p>
+                    <p class="faq-a" data-i18n="faq.a7">Нет. Это не VPN: DuckGram только стабилизирует доступ к доменам Telegram внутри приложения.</p>
                 </div>
 
                 <div class="faq-item">
@@ -123,18 +123,18 @@
                 </div>
 
                 <div class="faq-item">
-                    <h3 class="faq-q" data-i18n="faq.q13">13. Можно ли пользоваться DuckGram без DuckGram Fix?</h3>
-                    <p class="faq-a" data-i18n="faq.a13">Да. Механизм подключается автоматически только тогда, когда стандартный DNS даёт недоступный адрес.</p>
+                    <h3 class="faq-q" data-i18n="faq.q13">13. Можно ли пользоваться DuckGram без сетевой оптимизации?</h3>
+                    <p class="faq-a" data-i18n="faq.a13">Да. Оптимизация подключается автоматически только тогда, когда стандартный DNS возвращает недоступный адрес.</p>
                 </div>
 
                 <div class="faq-item">
                     <h3 class="faq-q" data-i18n="faq.q14">14. Поддерживает ли DuckGram прокси?</h3>
-                    <p class="faq-a" data-i18n="faq.a14">Прокси не нужны — доступ стабилизирует DuckGram Fix локально. Поддержка MTProxy может появиться позже.</p>
+                    <p class="faq-a" data-i18n="faq.a14">Нет, прокси не требуются — соединение стабилизируется локально внутри приложения. Поддержка MTProxy может появиться позже.</p>
                 </div>
 
                 <div class="faq-item">
-                    <h3 class="faq-q" data-i18n="faq.q15">15. Можно ли отключить DuckGram Fix вручную?</h3>
-                    <p class="faq-a" data-i18n="faq.a15">Да. DuckGram Fix можно отключить в любой момент — доступ вернётся к стандартному DNS.</p>
+                    <h3 class="faq-q" data-i18n="faq.q15">15. Можно ли отключить сетевую оптимизацию вручную?</h3>
+                    <p class="faq-a" data-i18n="faq.a15">Да. Оптимизацию можно отключить в любой момент — соединение вернётся к стандартному DNS.</p>
                 </div>
 
                 <div class="faq-item">
@@ -209,7 +209,7 @@
 
                 <div class="faq-item">
                     <h3 class="faq-q" data-i18n="faq.q30">30. Когда выйдет версия на Rust?</h3>
-                    <p class="faq-a" data-i18n="faq.a30">После завершения тестирования обхода и переноса сетевого ядра.</p>
+                    <p class="faq-a" data-i18n="faq.a30">После завершения тестирования новой сетевой архитектуры и переноса ядра.</p>
                 </div>
 
                 <a href="index.html" class="back-link">
@@ -236,6 +236,7 @@
                         <a href="privacy.html" data-i18n="nav.privacy">Политика</a>
                         <a href="license.html" data-i18n="nav.license">Лицензионное соглашение</a>
                         <a href="download.html" data-i18n="nav.download">Скачать</a>
+                        <a href="archive.html" data-i18n="nav.archive">Архив</a>
                     </div>
                 </nav>
                 <div class="footer-social">

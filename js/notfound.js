@@ -12,6 +12,7 @@
     var KNOWN = [
         '404.html',
         'about.html',
+        'archive.html',
         'download.html',
         'extension.html',
         'faq.html',

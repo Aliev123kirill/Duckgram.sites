@@ -33,9 +33,6 @@
         // Лайтбокс: увеличение изображений по клику
         initLightbox();
 
-        // Видео на странице расширения: кнопка «На весь экран»
-        initExtVideo();
-
         // Плавное появление блоков при прокрутке
         initReveal();
     });
@@ -185,48 +182,6 @@ function initLightbox() {
         if (e.key === '-') setScale(scale - STEP);
         if (e.key === '0') setScale(1);
     });
-}
-
-/* Полноэкранный режим для видео расширения */
-function initExtVideo() {
-    const video = document.getElementById('ext-video');
-    const btn = document.getElementById('ext-video-fs');
-    if (!video || !btn) return;
-
-    if (!btn.dataset.titleSet) {
-        btn.dataset.titleSet = '1';
-    }
-
-    function requestFull(target) {
-        const fn = target.requestFullscreen || target.webkitRequestFullscreen;
-        if (!fn) return Promise.reject();
-        return Promise.resolve(fn.call(target));
-    }
-
-    function syncState() {
-        const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    }
-
-    btn.addEventListener('click', function () {
-        const current = document.fullscreenElement || document.webkitFullscreenElement;
-        if (current) {
-            const exit = document.exitFullscreen || document.webkitExitFullscreen;
-            if (exit) exit.call(document);
-            return;
-        }
-        const wrap = video.closest('.ext-video-wrap') || video;
-        requestFull(wrap).catch(function () {
-            if (video.webkitEnterFullscreen) {
-                video.webkitEnterFullscreen();
-            } else if (video !== wrap) {
-                requestFull(video).catch(function () {});
-            }
-        });
-    });
-
-    document.addEventListener('fullscreenchange', syncState);
-    document.addEventListener('webkitfullscreenchange', syncState);
 }
 
 /* Аккордеоны (сворачиваемые блоки) */
