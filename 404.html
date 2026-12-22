@@ -65,6 +65,17 @@
     padding: 20px;
   }
 
+  /* СТИКЕР НАД ЦИФРОЙ */
+  .notfound-sticker {
+    display: block;
+    width: clamp(96px, 14vw, 150px);
+    height: auto;
+    margin: 0 auto 8px;
+    filter: drop-shadow(0 8px 24px rgba(255, 255, 255, 0.14));
+    user-select: none;
+    pointer-events: none;
+  }
+
   /* ГЛАВНАЯ ЦИФРА 404 С ГЛИТЧЕМ */
   .glitch {
     font-size: clamp(120px, 28vw, 320px);
@@ -235,6 +246,7 @@
 <body>
 
   <div class="container">
+    <img class="notfound-sticker" src="img/404.gif" alt="">
     <div class="glitch" data-text="404">404</div>
 
     <div class="subtitle" id="subtitle"></div>
