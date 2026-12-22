@@ -12,6 +12,7 @@
     var KNOWN = [
         '404.html',
         'about.html',
+        'android.html',
         'archive.html',
         'download.html',
         'extension.html',
@@ -19,6 +20,7 @@
         'fix.html',
         'index.html',
         'license.html',
+        'linux.html',
         'privacy.html'
     ];
 

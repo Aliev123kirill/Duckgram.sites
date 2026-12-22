@@ -9,7 +9,21 @@
     <script>location.replace('archive.html#legacy-utility');</script>
 </head>
 <body style="background:#1c1c1c;color:#f9f9f9;font-family:Roboto,Arial,sans-serif;text-align:center;padding:60px 20px;">
-    <p>Материал перенесён в архив.</p>
-    <p><a href="archive.html#legacy-utility" style="color:#7fb2ff;">Перейти в архив</a></p>
+    <p id="fix-moved">Материал перенесён в архив.</p>
+    <p><a href="archive.html#legacy-utility" style="color:#7fb2ff;" id="fix-link">Перейти в архив</a></p>
+    <script>
+        (function () {
+            var lang = 'ru';
+            try {
+                lang = localStorage.getItem('duckgram-lang') || (navigator.language && navigator.language.indexOf('ru') === 0 ? 'ru' : 'en');
+            } catch (e) {}
+            if (lang === 'en') {
+                document.documentElement.lang = 'en';
+                document.title = 'DuckGram — Archive';
+                document.getElementById('fix-moved').textContent = 'This material has been moved to the archive.';
+                document.getElementById('fix-link').textContent = 'Go to archive';
+            }
+        })();
+    </script>
 </body>
 </html>
