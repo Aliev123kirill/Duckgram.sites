@@ -27,9 +27,9 @@
             // Главная — блок 2
             'home.comfort.p1': 'Ваше удобство — наша забота.',
             'home.comfort.p2': 'Мы уделяем внимание стабильности соединения и развиваем собственные технические решения.',
-            'home.comfort.p3': 'Наша команда растёт и совершенствует продукт,',
-            'home.comfort.p4': 'чтобы ваш Telegram работал удобно и предсказуемо,',
-            'home.comfort.p5': 'а общение оставалось простым и комфортным.',
+            'home.comfort.p3': 'Наша команда не стоит на месте и постоянно развивается,',
+            'home.comfort.p4': 'чтобы ваш Телеграм работал как часы,',
+            'home.comfort.p5': 'летал как самолёт и был неубиваем, как ракета.',
 
             // Главная — особенности
             'home.features.title': 'Наши особенности',
@@ -318,9 +318,9 @@
 
             'home.comfort.p1': 'Your comfort is our concern.',
             'home.comfort.p2': 'We pay attention to connection stability and develop our own technical solutions.',
-            'home.comfort.p3': 'Our team keeps growing and improving the product,',
-            'home.comfort.p4': 'so your Telegram works conveniently and predictably,',
-            'home.comfort.p5': 'while communication stays simple and comfortable.',
+            'home.comfort.p3': 'Our team never stands still and constantly develops,',
+            'home.comfort.p4': 'so your Telegram works like clockwork,',
+            'home.comfort.p5': 'flies like a plane and is as tough as a rocket.',
 
             'home.features.title': 'Our Features',
             'home.features.item': 'What are our main features?',
